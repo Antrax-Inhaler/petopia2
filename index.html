@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6d4aff" />
+  <meta name="description" content="Petopia – a premium, animated, responsive website template for pet shops, vets, shelters, and pet services. Modern design, smooth interactions, and conversion-ready sections." />
+  <title>Petopia – Premium Pet Template</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* =========================
+       Design Tokens
+    ========================= */
+    :root {
+      --bg: #0f1020;
+      --surface: #17182a;
+      --surface-2: #1f2140;
+      --text: #e9e9f7;
+      --muted: #a6a7c4;
+      --brand: #8e7cff;
+      --brand-2: #51e1a7;
+      --accent: #ffb86b;
+      --danger: #ff6b6b;
+      --radius-lg: 20px;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --glass: rgba(255,255,255,.06);
+      --glass-stroke: rgba(255,255,255,.14);
+      --maxw: 1200px;
+      --nav-h: 72px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f6f6ff; --surface:#ffffff; --surface-2:#f0efff; --text:#151628; --muted:#5a5d77; --glass: rgba(0,0,0,.04); --glass-stroke: rgba(0,0,0,.1); }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: radial-gradient(1200px 600px at 80% -10%, #2a1d5b33, transparent), radial-gradient(800px 400px at -10% 10%, #1b4a5b33, transparent), var(--bg);
+      line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92vw, var(--maxw)); margin: 0 auto; }
+    .btn { display: inline-flex; gap: .6rem; align-items: center; padding: .9rem 1.2rem; border-radius: 999px; border: 1px solid var(--glass-stroke); background: linear-gradient(180deg, var(--brand), #705cff); color: #fff; box-shadow: var(--shadow); font-weight: 700; letter-spacing:.2px; transition: transform .2s ease, filter .2s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--glass-stroke); backdrop-filter: blur(6px); }
+    .kicker { display:inline-block; padding:.35rem .8rem; background: linear-gradient(90deg, #ffffff18, #ffffff06); border:1px solid var(--glass-stroke); border-radius:999px; font-size:.8rem; letter-spacing:.4px; }
+
+    /* =========================
+       Navigation
+    ========================= */
+    .nav-wrap { position: sticky; top: 0; z-index: 80; backdrop-filter: blur(10px); background: linear-gradient(180deg, rgba(10,10,20,.75), rgba(10,10,20,.35)); border-bottom: 1px solid var(--glass-stroke); height: var(--nav-h); display:flex; align-items:center; }
+    .nav { display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; gap:.7rem; align-items:center; font-weight:900; letter-spacing:.3px; }
+    .brand svg { width:28px; height:28px; }
+    .nav ul { list-style:none; display:flex; gap:1.2rem; padding:0; margin:0; }
+    .nav a { padding:.6rem .9rem; border-radius:999px; border:1px solid transparent; transition: all 0.3s ease; }
+    .nav a.active, .nav a:hover { border-color: var(--glass-stroke); background: var(--glass); }
+    .nav-cta { display:flex; gap:.6rem; align-items:center; }
+    .mobile-toggle { display:none; }
+    
+    /* Dropdown menu */
+    .dropdown { position: relative; }
+    .dropdown-content { position: absolute; top: 100%; left: 0; background: var(--surface); border: 1px solid var(--glass-stroke); border-radius: var(--radius); padding: 0.5rem 0; min-width: 200px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; box-shadow: var(--shadow); z-index: 100; }
+    .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-content a { display: block; padding: 0.7rem 1.2rem; border-radius: 0; border: none; white-space: nowrap; }
+    .dropdown-content a:hover { background: var(--surface-2); }
+
+    @media (max-width: 900px) {
+      .mobile-toggle { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px; border:1px solid var(--glass-stroke); background:var(--glass); cursor: pointer; }
+      .nav ul { position: fixed; inset: var(--nav-h) 0 auto 0; background: rgba(10,10,20,.95); flex-direction: column; padding: 1rem 1.2rem 2rem; gap:.5rem; transform: translateY(-120%); transition: transform .35s ease; border-bottom:1px solid var(--glass-stroke); z-index: 90; }
+      .nav ul.open { transform: translateY(0); }
+      .nav-cta { display:none; }
+      .dropdown-content { position: static; opacity: 1; visibility: visible; transform: none; display: none; margin-left: 1rem; }
+      .dropdown.open .dropdown-content { display: block; }
+    }
+
+    /* =========================
+       Hero
+    ========================= */
+    .hero { position:relative; padding: 96px 0 40px; }
+    .hero-grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items:center; }
+    .hero h1 { font-size: clamp(2rem, 4vw + 1rem, 3.6rem); line-height:1.1; margin:.6rem 0 1rem; letter-spacing:.3px; }
+    .hero p { color: var(--muted); font-size: clamp(1rem, .6vw + .8rem, 1.15rem); }
+    .hero-actions { display:flex; gap:.8rem; flex-wrap:wrap; margin-top: 1.2rem; }
+    .hero-media { position:relative; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow:hidden; border:1px solid var(--glass-stroke); background: radial-gradient(600px 400px at 20% 10%, #54e1a922, transparent), linear-gradient(180deg, #151638, #0f1020); box-shadow: var(--shadow); }
+    .hero-media img { position:absolute; inset:auto 0 0 50%; transform: translateX(-50%); width: 105%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); animation: floaty 8s ease-in-out infinite; }
+    .blob { position:absolute; width: 680px; height: 680px; filter: blur(60px) saturate(140%); background: radial-gradient(circle at 30% 30%, #8e7cff, transparent 60%), radial-gradient(circle at 70% 60%, #51e1a7, transparent 60%), radial-gradient(circle at 30% 80%, #ffb86b, transparent 60%); opacity:.45; mix-blend-mode: screen; animation: blobMorph 18s ease-in-out infinite; }
+    .hero-badges { position:absolute; right:-12px; top:-12px; display:flex; gap:.6rem; flex-direction:column; }
+    .badge { padding:.5rem .7rem; background: var(--glass); border:1px solid var(--glass-stroke); border-radius: 12px; font-size:.85rem; backdrop-filter: blur(8px); box-shadow: var(--shadow); }
+
+    @keyframes floaty { 0%,100%{ transform:translate(-50%, 0);} 50%{ transform:translate(-50%, -14px);} }
+    @keyframes blobMorph { 0%,100%{ border-radius: 32% 68% 62% 38% / 41% 41% 59% 59%; transform: translate(-10%, -20%) rotate(0deg);} 50%{ border-radius: 53% 47% 33% 67% / 52% 35% 65% 48%; transform: translate(10%, -5%) rotate(10deg);} }
+
+    /* =========================
+       Section base
+    ========================= */
+    section { padding: 80px 0; position: relative; }
+    .section-title { text-align:center; margin-bottom: 26px; }
+    .section-title h2 { font-size: clamp(1.6rem, 2.4vw + .6rem, 2.4rem); margin: 0 0 .4rem; }
+    .section-title p { margin: 0 auto; max-width: 680px; color: var(--muted); }
+
+    /* =========================
+       Feature Cards
+    ========================= */
+    .features { display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; }
+    .card { background: linear-gradient(180deg, var(--surface), var(--surface-2)); border:1px solid var(--glass-stroke); border-radius: var(--radius); padding:1.1rem; box-shadow: var(--shadow); position:relative; overflow: hidden; transition: transform 0.3s ease; }
+    .card:hover { transform: translateY(-5px); }
+    .card .icon { width:46px; height:46px; border-radius:12px; display:grid; place-items:center; border:1px solid var(--glass-stroke); background: var(--glass); margin-bottom:.6rem; }
+    .card h3 { margin:.2rem 0 .35rem; font-size:1.12rem; }
+    .card p { color: var(--muted); font-size:.98rem; }
+    .card .sparkle { position:absolute; inset:auto -20px -20px auto; width:120px; height:120px; background: radial-gradient(closest-side, #ffffff24, transparent); filter: blur(8px); animation: shimmer 5s linear infinite; opacity:.6 }
+    @keyframes shimmer { from{ transform: translate(0,0) rotate(0);} to{ transform: translate(-40px,-40px) rotate(360deg);} }
+
+    /* =========================
+       Showcase (Products/Adoptables)
+    ========================= */
+    .filterbar { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; margin: 12px 0 22px; }
+    .chip { padding:.5rem .9rem; border-radius:999px; border:1px solid var(--glass-stroke); background: var(--glass); cursor:pointer; user-select:none; transition: all 0.3s ease; }
+    .chip.active, .chip:hover { background: linear-gradient(180deg, #ffffff18, transparent); border-color: var(--brand); box-shadow: inset 0 0 0 1px #ffffff22; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .pet { position:relative; overflow:hidden; border-radius: var(--radius); border:1px solid var(--glass-stroke); background: linear-gradient(180deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .pet:hover { transform: translateY(-5px); }
+    .pet .img { aspect-ratio: 4/3; overflow:hidden; position:relative; }
+    .pet .img img { width:100%; height:100%; object-fit:cover; transition: transform .4s ease; filter: saturate(110%); }
+    .pet:hover .img img { transform: scale(1.06); }
+    .pet .meta { padding: .9rem; display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+    .pet .tag { font-size:.8rem; padding:.3rem .55rem; border-radius:999px; border:1px solid var(--glass-stroke); background: var(--glass); }
+    
+    /* Modal for pet details */
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-content { background: var(--surface); border-radius: var(--radius-lg); padding: 2rem; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+
+    /* =========================
+       Video / Parallax split
+    ========================= */
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; align-items:stretch; }
+    .panel { border:1px solid var(--glass-stroke); border-radius: var(--radius-lg); overflow:hidden; background: linear-gradient(180deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); position:relative; }
+    .panel .content { padding: 1.4rem; }
+    .parallax { height:100%; min-height: 340px; background-size: cover; background-position: center; transform: translateZ(0); }
+
+    /* =========================
+       Steps / How it works
+    ========================= */
+    .steps { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; counter-reset: step; }
+    .step { padding:1.1rem; border-radius: var(--radius); border:1px solid var(--glass-stroke); background: linear-gradient(180deg, var(--surface), var(--surface-2)); position:relative; overflow:hidden; transition: transform 0.3s ease; }
+    .step:hover { transform: translateY(-5px); }
+    .step::before { counter-increment: step; content: counter(step); position:absolute; top:-10px; right:-6px; font-weight:900; font-size: 4rem; color: #ffffff0f; }
+
+    /* =========================
+       Testimonials (Carousel)
+    ========================= */
+    .t-wrap { position:relative; overflow:hidden; }
+    .track { display:flex; gap:1rem; will-change: transform; }
+    .t { min-width: 360px; max-width: 420px; flex: 0 0 auto; border:1px solid var(--glass-stroke); border-radius: var(--radius); background: linear-gradient(180deg, var(--surface), var(--surface-2)); padding:1rem; box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .t:hover { transform: translateY(-5px); }
+    .t .who { display:flex; gap:.6rem; align-items:center; margin-bottom:.4rem; }
+    .avatar { width:44px; height:44px; border-radius:50%; border:1px solid var(--glass-stroke); overflow:hidden; background:var(--glass); }
+    
+    /* Testimonial navigation */
+    .testimonial-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+    .testimonial-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--glass-stroke); background: var(--glass); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+    .testimonial-nav button:hover { background: var(--brand); color: white; }
+
+    /* =========================
+       Pricing
+    ========================= */
+    .pricing { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; }
+    .price { border:1px solid var(--glass-stroke); border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--surface), var(--surface-2)); padding: 1.2rem; position:relative; overflow:hidden; box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .price:hover { transform: translateY(-5px); }
+    .price.pop { outline: 2px solid var(--brand); transform: scale(1.01); }
+    .price h3 { margin:.2rem 0; }
+    .price ul { padding:0; margin: .6rem 0 1rem; list-style:none; }
+    .price li { padding:.35rem 0; display:flex; gap:.5rem; align-items:baseline; }
+
+    /* =========================
+       Blog Teasers
+    ========================= */
+    .blog { display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; }
+    .post { border:1px solid var(--glass-stroke); border-radius: var(--radius); overflow:hidden; background: linear-gradient(180deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); transition: transform 0.3s ease; }
+    .post:hover { transform: translateY(-5px); }
+    .post .body { padding:.9rem; }
+
+    /* =========================
+       CTA + Newsletter + Footer
+    ========================= */
+    .cta { text-align:center; border:1px solid var(--glass-stroke); border-radius: var(--radius-lg); padding: 1.4rem; background: linear-gradient(180deg, var(--surface), var(--surface-2)); box-shadow: var(--shadow); position:relative; overflow:hidden; }
+    .newsletter { display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:.8rem; }
+    .newsletter input { padding:.9rem 1rem; border-radius:999px; border:1px solid var(--glass-stroke); background: var(--glass); color:var(--text); outline:none; min-width:260px; }
+
+    footer { margin-top: 80px; padding: 40px 0; border-top:1px solid var(--glass-stroke); background: linear-gradient(180deg, transparent, #0f1020aa); }
+    .foot { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; }
+    .foot h4 { margin:.2rem 0 .6rem; }
+    .foot ul { list-style:none; padding:0; margin:0; display:grid; gap:.35rem; }
+    
+    /* Back to top button */
+    .back-to-top { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: var(--brand); color: white; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 99; box-shadow: var(--shadow); }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+
+    /* =========================
+       Utilities & Animations
+    ========================= */
+    .hidden { opacity:0; transform: translateY(16px); }
+    .reveal { opacity:1; transform: translateY(0); transition: all .7s cubic-bezier(.2,.7,.2,1); }
+    .marquee { display:flex; gap:2rem; white-space: nowrap; overflow:hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); border:1px solid var(--glass-stroke); border-radius: 14px; padding:.6rem; background: var(--glass); }
+    .marquee .row { display:flex; gap:2rem; animation: slide 28s linear infinite; }
+    @keyframes slide { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+
+    .paw { width:18px; height:18px; vertical-align:-3px; }
+    .grad-text { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip:text; background-clip:text; color: transparent; }
+    .divider { height:1px; background: linear-gradient(90deg, transparent, var(--glass-stroke), transparent); margin: 36px 0; }
+
+    /* =========================
+       Responsive
+    ========================= */
+    @media (max-width: 1100px) {
+      .features { grid-template-columns: repeat(3,1fr); }
+      .grid { grid-template-columns: repeat(2,1fr); }
+      .blog, .pricing, .steps, .split { grid-template-columns: 1fr 1fr; }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .features { grid-template-columns: repeat(2,1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .blog, .pricing { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: 1fr; }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================= NAV ========================= -->
+  <div class="nav-wrap">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 13s1.5-2 4-2 4 2 4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg>
+        <span>Petopia</span>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle Menu" id="mobileToggle">≡</button>
+      <ul id="navList">
+        <li><a href="#features">Features</a></li>
+        <li class="dropdown">
+          <a href="#adopt">Adoptables <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+          <div class="dropdown-content">
+            <a href="#dogs">Dogs</a>
+            <a href="#cats">Cats</a>
+            <a href="#birds">Birds</a>
+            <a href="#others">Other Pets</a>
+          </div>
+        </li>
+        <li><a href="#how">How it Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn ghost" href="#login">Sign In</a>
+        <a class="btn" href="#get">Get Template</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ========================= HERO ========================= -->
+  <header class="hero container" id="top">
+    <div class="blob" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Premium Pet Template</span>
+        <h1>
+          Build a pawsitively <span class="grad-text">stunning</span> site for your
+          <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Zm8 0c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2ZM6 16c0-2.2 2.7-4 6-4s6 1.8 6 4c0 1.1-1 2-2.2 2H8.2C7 18 6 17.1 6 16Zm3.5-8.5c0-1.1.7-2 1.5-2s1.5.9 1.5 2-.7 2-1.5 2-1.5-.9-1.5-2Z"/></svg>
+          business
+        </h1>
+        <p>Petopia is a conversion-focused template for pet shops, vets, shelters, groomers, trainers, and pet influencers. Crafted with glassy layers, micro-interactions, and tasteful motion.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#get">Get the Template</a>
+          <a class="btn ghost" href="#preview">Live Preview</a>
+        </div>
+        <div class="divider"></div>
+        <div class="marquee" aria-label="Featured brands">
+          <div class="row">
+            <span>🐾 Pawfect Care</span><span>🐶 Bark & Co</span><span>🐱 WhiskerWorks</span><span>🦴 Chewy Corner</span><span>🛁 Fluff & Buff</span>
+            <span>🐾 Pawfect Care</span><span>🐶 Bark & Co</span><span>🐱 WhiskerWorks</span><span>🦴 Chewy Corner</span><span>🛁 Fluff & Buff</span>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="hero-media">
+        <img alt="Happy dog with gradient background" src="https://images.unsplash.com/photo-1568572933382-74d440642117?q=80&w=1400&auto=format&fit=crop" />
+        <div class="hero-badges" aria-hidden="true">
+          <div class="badge">⭐️ 4.9/5 by 1,200+ users</div>
+          <div class="badge">⚡ Blazing fast</div>
+          <div class="badge">🎨 6 color themes</div>
+        </div>
+      </div> -->
+    </div>
+  </header>
+
+  <!-- ========================= FEATURES ========================= -->
+  <section id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Everything you need for a pet brand</h2>
+        <p>Conversions-first sections, reusable components, and polished animations – ready to publish on any host.</p>
+      </div>
+      <div class="features">
+        <article class="card hidden" data-reveal>
+          <div class="icon">🐾</div>
+          <h3>Adoptables / Products Grid</h3>
+          <p>Filterable grid with quick view for pet profiles or store products.</p>
+          <span class="sparkle"></span>
+        </article>
+        <article class="card hidden" data-reveal>
+          <div class="icon">🧼</div>
+          <h3>Services Showcase</h3>
+          <p>Grooming, vet, and training layouts with pricing and FAQ.</p>
+          <span class="sparkle"></span>
+        </article>
+        <article class="card hidden" data-reveal>
+          <div class="icon">🗺️</div>
+          <h3>Locations & Booking</h3>
+          <p>Maps, hours, and embeddable booking widget placeholder.</p>
+          <span class="sparkle"></span>
+        </article>
+        <article class="card hidden" data-reveal>
+          <div class="icon">📰</div>
+          <h3>Blog & Resources</h3>
+          <p>SEO-friendly article cards with share-ready markup.</p>
+          <span class="sparkle"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= SHOWCASE / ADOPTABLES ========================= -->
+  <section id="adopt">
+    <div class="container">
+      <div class="section-title">
+        <h2>Meet our adorable friends</h2>
+        <p>Use as a pet adoption gallery or product/shop grid. Built-in filtering and hover effects.</p>
+      </div>
+      <div class="filterbar" role="tablist">
+        <button class="chip active" data-filter="all" role="tab">All</button>
+        <button class="chip" data-filter="dog" role="tab">Dogs</button>
+        <button class="chip" data-filter="cat" role="tab">Cats</button>
+        <button class="chip" data-filter="bird" role="tab">Birds</button>
+        <button class="chip" data-filter="other" role="tab">Others</button>
+      </div>
+      <div class="grid" id="petGrid">
+        <!-- Card template examples -->
+        <article class="pet hidden" data-type="dog" data-reveal>
+          <div class="img"><img alt="Golden retriever" src="https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Sunny</strong><span class="tag">Dog • 2y</span></div>
+        </article>
+        <article class="pet hidden" data-type="cat" data-reveal>
+          <div class="img"><img alt="Cute grey cat" src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Miso</strong><span class="tag">Cat • 1y</span></div>
+        </article>
+        <article class="pet hidden" data-type="bird" data-reveal>
+          <div class="img"><img alt="Colorful parrot" src="https://images.unsplash.com/photo-1551085254-e96b210db58a?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Kiwi</strong><span class="tag">Bird • 3y</span></div>
+        </article>
+        <article class="pet hidden" data-type="dog" data-reveal>
+          <div class="img"><img alt="Beagle" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Bagel</strong><span class="tag">Dog • 4y</span></div>
+        </article>
+        <article class="pet hidden" data-type="cat" data-reveal>
+          <div class="img"><img alt="Orange cat" src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Apricot</strong><span class="tag">Cat • 8m</span></div>
+        </article>
+        <article class="pet hidden" data-type="other" data-reveal>
+          <div class="img"><img alt="Rabbit" src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?q=80&w=1200&auto=format&fit=crop"/></div>
+          <div class="meta"><strong>Oreo</strong><span class="tag">Rabbit • 1y</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= SPLIT ========================= -->
+  <section id="preview">
+    <div class="container split">
+      <div class="panel">
+        <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1560114928-40f1f1eb26a9?q=80&w=1200&auto=format&fit=crop');" aria-hidden="true"></div>
+      </div>
+      <div class="panel">
+        <div class="content">
+          <h3>Create trust with a calm, modern aesthetic</h3>
+          <p>Delight customers with motion that guides, not distracts. Every detail – from the floating hero to the scroll reveals – is tuned for polish and performance.</p>
+          <ul>
+            <li>Built with semantic HTML, lightweight CSS, and vanilla JS</li>
+            <li>Accessible components with ARIA attributes</li>
+            <li>Easy to rebrand via CSS variables</li>
+          </ul>
+          <a class="btn" href="#get">Use This Template</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= HOW IT WORKS ========================= -->
+  <section id="how">
+    <div class="container">
+      <div class="section-title">
+        <h2>How it works</h2>
+        <p>Swap content, update colors, and publish in minutes. Optional slots for booking and e‑commerce widgets.</p>
+      </div>
+      <div class="steps">
+        <article class="step hidden" data-reveal>
+          <h3>Customize</h3>
+          <p>Change colors, fonts, and images by tweaking CSS variables and swapping image URLs.</p>
+        </article>
+        <article class="step hidden" data-reveal>
+          <h3>Integrate</h3>
+          <p>Embed booking forms, add a cart snippet, or connect a CMS for your blog.</p>
+        </article>
+        <article class="step hidden" data-reveal>
+          <h3>Publish</h3>
+          <p>Deploy to any static host (Netlify, Vercel, GitHub Pages) or your CMS of choice.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= TESTIMONIALS ========================= -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Loved by pet people</h2>
+        <p>Real feedback from happy customers and furry clients.</p>
+      </div>
+      <div class="t-wrap">
+        <div class="track" id="tTrack">
+          <article class="t">
+            <div class="who"><img class="avatar" alt="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop"/><div><strong>Jamie</strong><div class="muted">Grooming Studio Owner</div></div></div>
+            <p>“Petopia helped us 2× our bookings. The animations look premium without slowing the site.”</p>
+          </article>
+          <article class="t">
+            <div class="who"><img class="avatar" alt="avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=200&auto=format&fit=crop"/><div><strong>Rafa</strong><div class="muted">Shelter Manager</div></div></div>
+            <p>“Easy to update adoptables and the design made donors trust us instantly.”</p>
+          </article>
+          <article class="t">
+            <div class="who"><img class="avatar" alt="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop"/><div><strong>Sky</strong><div class="muted">Veterinary Clinic</div></div></div>
+            <p>“The pricing tables and FAQ cut down support emails by half.”</p>
+          </article>
+          <article class="t">
+            <div class="who"><img class="avatar" alt="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop"/><div><strong>Bea</strong><div class="muted">Pet Shop</div></div></div>
+            <p>“Looks like a custom agency build. Absolute steal.”</p>
+          </article>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <button id="prevTestimonial"><i class="fas fa-chevron-left"></i></button>
+        <button id="nextTestimonial"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= PRICING ========================= -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simple, transparent pricing</h2>
+        <p>One license per end‑product. Extended licenses available on marketplaces.</p>
+      </div>
+      <div class="pricing">
+        <article class="price hidden" data-reveal>
+          <span class="tag">Starter</span>
+          <h3>$19</h3>
+          <p class="muted">For personal sites & prototypes</p>
+          <ul>
+            <li>✔ Single project</li>
+            <li>✔ All sections & components</li>
+            <li>✔ Email support</li>
+          </ul>
+          <a class="btn ghost" href="#buy">Choose Starter</a>
+        </article>
+        <article class="price pop hidden" data-reveal>
+          <span class="tag">Professional</span>
+          <h3>$39</h3>
+          <p class="muted">Commercial use, faster support</p>
+          <ul>
+            <li>✔ Commercial license</li>
+            <li>✔ Free updates</li>
+            <li>✔ Priority email support</li>
+          </ul>
+          <a class="btn" href="#buy">Choose Pro</a>
+        </article>
+        <article class="price hidden" data-reveal>
+          <span class="tag">Extended</span>
+          <h3>$149</h3>
+          <p class="muted">For resellers & templates</p>
+          <ul>
+            <li>✔ Multiple end-products</li>
+            <li>✔ Transferable rights</li>
+            <li>✔ Premium support</li>
+          </ul>
+          <a class="btn ghost" href="#buy">Choose Extended</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= BLOG ========================= -->
+  <section id="blog">
+    <div class="container">
+      <div class="section-title">
+        <h2>From the blog</h2>
+        <p>Educational content to rank on search and build trust.</p>
+      </div>
+      <div class="blog">
+        <article class="post hidden" data-reveal>
+          <img alt="Dog grooming" src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=1200&auto=format&fit=crop"/>
+          <div class="body">
+            <h3>Beginner's guide to dog grooming</h3>
+            <p class="muted">Learn the basics to keep your dog clean, healthy, and happy.</p>
+            <a href="#" class="btn ghost">Read</a>
+          </div>
+        </article>
+        <article class="post hidden" data-reveal>
+          <img alt="Cat nutrition" src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=1200&auto=format&fit=crop"/>
+          <div class="body">
+            <h3>Feeding your cat the right way</h3>
+            <p class="muted">A simple framework to choose food and portions by age.</p>
+            <a href="#" class="btn ghost">Read</a>
+          </div>
+        </article>
+        <article class="post hidden" data-reveal>
+          <img alt="Bird care" src="https://images.unsplash.com/photo-1501706362039-c06b2d715385?q=80&w=1200&auto=format&fit=crop"/>
+          <div class="body">
+            <h3>Enrichment ideas for birds</h3>
+            <p class="muted">Keep your feathered friends mentally stimulated.</p>
+            <a href="#" class="btn ghost">Read</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= CTA ========================= -->
+  <section id="get">
+    <div class="container">
+      <div class="cta hidden" data-reveal>
+        <h2>Ready to launch your pet brand?</h2>
+        <p>Get Petopia today and customize it in minutes. Includes all pages, components, and animations.</p>
+        <div class="newsletter">
+          <input type="email" placeholder="Your email" aria-label="Email"/>
+          <a class="btn" href="#buy">Get Download Link</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer id="contact">
+    <div class="container foot">
+      <div>
+        <div class="brand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12c0-4.97 4.03-9 9-9s9 4.03 9 9-4.03 9-9 9-9-4.03-9-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 13s1.5-2 4-2 4 2 4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg> Petopia</div>
+        <p class="muted">A premium template designed for pet-focused brands and businesses. Built with love and accessibility in mind.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#adopt">Adoptables</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Licensing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container" style="margin-top:20px; color:var(--muted);">© <span id="y"></span> Petopia. All rights reserved.</div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ========================= SCRIPTS ========================= -->
+  <script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navList = document.getElementById('navList');
+    mobileToggle?.addEventListener('click', () => navList.classList.toggle('open'));
+    
+    // Mobile dropdown toggle
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+      dropdown.addEventListener('click', (e) => {
+        if (window.innerWidth <= 900) {
+          e.preventDefault();
+          dropdown.classList.toggle('open');
+        }
+      });
+    });
+
+    // Scroll spy (highlight active section in nav)
+    const links = [...document.querySelectorAll('.nav a')];
+    const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const obsSpy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = '#' + entry.target.id;
+        const link = links.find(l => l.getAttribute('href') === id);
+        if (entry.isIntersecting) {
+          links.forEach(a=>a.classList.remove('active'));
+          link?.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-50% 0% -49% 0%', threshold: 0 });
+    sections.forEach(sec => obsSpy.observe(sec));
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('[data-reveal]');
+    const obs = new IntersectionObserver((entries, ob) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('hidden'); e.target.classList.add('reveal'); ob.unobserve(e.target); } });
+    }, { threshold: .15 });
+    reveals.forEach(el => obs.observe(el));
+
+    // Filter grid
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.pet');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c=>c.classList.remove('active')); chip.classList.add('active');
+      const f = chip.dataset.filter;
+      cards.forEach(card => {
+        const show = f === 'all' || card.dataset.type === f;
+        card.style.display = show ? '' : 'none';
+      });
+    }));
+
+    // Simple testimonials auto-scroll
+    const track = document.getElementById('tTrack');
+    let pos = 0;
+    function loop() {
+      pos -= 0.4; // speed
+      if (Math.abs(pos) > track.scrollWidth / 2) pos = 0;
+      track.style.transform = `translateX(${pos}px)`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    
+    // Testimonial navigation
+    const prevBtn = document.getElementById('prevTestimonial');
+    const nextBtn = document.getElementById('nextTestimonial');
+    let scrollAmount = 0;
+    
+    prevBtn?.addEventListener('click', () => {
+      scrollAmount -= 380;
+      if (scrollAmount < 0) scrollAmount = 0;
+      track.style.transform = `translateX(${-scrollAmount}px)`;
+    });
+    
+    nextBtn?.addEventListener('click', () => {
+      scrollAmount += 380;
+      if (scrollAmount > track.scrollWidth - track.clientWidth) {
+        scrollAmount = track.scrollWidth - track.clientWidth;
+      }
+      track.style.transform = `translateX(${-scrollAmount}px)`;
+    });
+
+    // Parallax
+    const par = document.querySelectorAll('.parallax');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      par.forEach(p => p.style.backgroundPosition = `center ${y * -0.08}px`);
+    }, { passive: true });
+
+    // Footer year
+    document.getElementById('y').textContent = new Date().getFullYear();
+    
+    // Back to top button
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
